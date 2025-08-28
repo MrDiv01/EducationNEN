@@ -1,0 +1,31 @@
+﻿@using StudyAbroad.Models
+@model List<Communication>
+@{
+    ViewData["Title"] = "callhis";
+}
+<div class="table-responsive">
+    <table class="table table-bordered table-hover table-condensed mb-4">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Surname</th>
+                <th>Phone</th>
+                <th>Message</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (Communication data in Model)
+            {
+                <tr>
+                    <td>@data.Name</td>
+                    <td>@data.SurName</td>
+                    <td>@data.Phone</td>
+                    <td>@data.Message</td>
+                    <td>@data.UpdateTime</td>
+                   
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

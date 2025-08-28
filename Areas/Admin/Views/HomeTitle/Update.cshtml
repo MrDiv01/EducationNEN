@@ -1,0 +1,40 @@
+﻿@using StudyAbroad.Dtos
+@model HomeTitlDto
+@{
+    ViewData["Title"] = "Update";
+}
+<div class="container">
+
+    <form method="post" asp-action="Update" enctype="multipart/form-data">
+        <div class="form-group">
+            <label asp-for="Title">Title</label>
+            <input asp-for="Title" class="form-control" placeholder="Title">
+        </div>
+        <span asp-validation-for="Title" class="text-danger"></span>
+
+        <div class="form-group">
+            <label asp-for="Description">Description</label>
+            <input asp-for="Description" class="form-control" placeholder="Description">
+        </div>
+        <span asp-validation-for="Description" class="text-danger"></span>
+
+        <div class="form-group">
+            <label asp-for="ButtonText">ButtonText</label>
+            <input asp-for="ButtonText" class="form-control" placeholder="ButtonText">
+        </div>
+        <span asp-validation-for="ImageFile" class="text-danger"></span>
+
+        <div class="form-group">
+            <label asp-for="ButtonUrl">ButtonUrl</label>
+            <input asp-for="ButtonUrl" class="form-control" placeholder="ButtonUrl">
+        </div>
+        <span asp-validation-for="ButtonUrl" class="text-danger"></span>
+
+        <div class="form-group">
+            <label asp-for="ImageFile">Images</label>
+            <input asp-for="ImageFile" class="form-control" placeholder="Image">
+        </div>
+        <span asp-validation-for="ImageFile" class="text-danger"></span>
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+</div>

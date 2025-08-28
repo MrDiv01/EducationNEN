@@ -1,0 +1,17 @@
+﻿@using StudyAbroad.Models
+@model University
+@{
+    ViewData["Title"] = "Detail";
+}
+<div id="fh5co-about">
+	<div class="container">
+		<div class="col-md-6 animate-box">
+			<span>About Our University</span>
+			<h2>@Model.Name</h2>
+			<p style="color: #000;">@Model.Description</p>
+		</div>
+		<div class="col-md-6">
+			<img class="img-responsive" src="~/uploads/HomePage/@Model.Image" alt="Free HTML5 Bootstrap Template">
+		</div>
+	</div>
+</div>

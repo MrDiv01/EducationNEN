@@ -1,0 +1,35 @@
+﻿@using StudyAbroad.Dtos
+@using StudyAbroad.Models
+@model UniversityDto
+@{
+    ViewData["Title"] = "Update";
+}
+
+<div class="container">
+
+    <form method="post" asp-action="Update" enctype="multipart/form-data">
+        <div class="form-group">
+            <label asp-for="Name">Name</label>
+            <input asp-for="Name" class="form-control" placeholder="Name">
+        </div>
+        <div class="form-group">
+            <label asp-for="Description">Title</label>
+            <input asp-for="Description" class="form-control" placeholder="Max 30 Word">
+        </div>
+
+        <select asp-for="@Model.CountryId" class="form-select" aria-label="Country">
+            <option selected>Select a country</option>
+            @foreach (Country data in ViewBag.Countries)
+            {
+                <option value="@data.Id">@data.Name</option>
+            }
+        </select>
+
+        <div class="form-group">
+            <label asp-for="ImageFile">Images</label>
+            <input asp-for="ImageFile" class="form-control" placeholder="Image">
+        </div>
+        <span asp-validation-for="ImageFile" class="text-danger"></span>
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+</div>

@@ -1,0 +1,106 @@
+﻿@using StudyAbroad.ViewModels
+@{
+    ViewData["Title"] = "Home Page";
+}
+@model HomeViewModel
+<aside id="fh5co-hero">
+    <div class="flexslider">
+        <ul class="slides">
+            @foreach (var slider in Model.slider)
+            {
+                <li style="background-image: url(../../uploads/Homepage/@slider.Image);">
+                    <div class="overlay-gradient"></div>
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-md-8 col-md-offset-2 text-center slider-text">
+                                <div class="slider-text-inner">
+                                    <h1>@slider.Title</h1>
+                                    <h2>
+                                        @slider.Description <a href="@slider.ButtonUrl"
+                                                               target="_blank"></a>
+                                    </h2>
+                                    <p><a class="btn btn-primary btn-lg" href="#">@slider.ButtonText</a></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            }
+        </ul>
+    </div>
+</aside>
+<div id="fh5co-counter" class="fh5co-counters" style="background-image: url(../../images/img_bg_4.jpg);"
+     data-stellar-background-ratio="0.5">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-10 col-md-offset-1">
+                <div class="row">
+                    <div class="col-md-3 col-sm-6 text-center animate-box">
+                        <span class="icon"><i class="icon-world"></i></span>
+                        <span class="fh5co-counter js-counter" data-from="0" data-to="3297" data-speed="5000"
+                              data-refresh-interval="50"></span>
+                        <span class="fh5co-counter-label">Foreign Followers</span>
+                    </div>
+                    <div class="col-md-3 col-sm-6 text-center animate-box">
+                        <span class="icon"><i class="icon-study"></i></span>
+                        <span class="fh5co-counter js-counter" data-from="0" data-to="3700" data-speed="5000"
+                              data-refresh-interval="50"></span>
+                        <span class="fh5co-counter-label">Students Enrolled</span>
+                    </div>
+                    <div class="col-md-3 col-sm-6 text-center animate-box">
+                        <span class="icon"><i class="icon-bulb"></i></span>
+                        <span class="fh5co-counter js-counter" data-from="0" data-to="5034" data-speed="5000"
+                              data-refresh-interval="50"></span>
+                        <span class="fh5co-counter-label">Classes Complete</span>
+                    </div>
+                    <div class="col-md-3 col-sm-6 text-center animate-box">
+                        <span class="icon"><i class="icon-head"></i></span>
+                        <span class="fh5co-counter js-counter" data-from="0" data-to="1080" data-speed="5000"
+                              data-refresh-interval="50"></span>
+                        <span class="fh5co-counter-label">Certified Teachers</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="fh5co-course">
+    <div class="container">
+        <div class="row animate-box">
+            <div class="col-md-6 col-md-offset-3 text-center fh5co-heading">
+                <h2>Exams</h2>
+
+            </div>
+        </div>
+        <div class="row">
+            @foreach (var data in Model.country)
+            {
+                <div class="col-md-6 animate-box" style="height: 450px; margin-bottom: 20px; overflow: hidden;">
+                    <div class="course" style="position: relative; height: 100%;">
+                        <a href="" class="course-img"
+                           style="background-image: url(../../uploads/homepage/@data.Image); background-size: cover; background-position: top center; width: 100%; height: 50%; position: absolute; top: 0; left: 0;">
+                        </a>
+                        <div class="desc"
+                             style="position: absolute; bottom: 0; left: 0; width: 100%; height: 50%; background-color: rgba(255, 255, 255, 0.9); padding: 20px;">
+                            <h3><a href="universities.html">@data.Name</a></h3>
+                            <p>
+                            <p>
+                                    @{
+                                        string[] words = data.Description.Split(' ');
+                                        string shortDescription = string.Join(" ", words.Take(30));
+                                        @shortDescription
+                                    }
+                            </p>
+                            </p>
+                            @* <span><a asp-action="Index" asp-controller="University" asp-route-id="@data.Id" class="btn btn-primary btn-sm btn-course">Take A Course</a></span> *@
+                        </div>
+                    </div>
+                </div>
+
+            }
+        </div>
+    </div>
+</div>
+

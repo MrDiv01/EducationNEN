@@ -1,0 +1,36 @@
+﻿@using StudyAbroad.Models
+@model List<Communication>
+@{
+    ViewData["Title"] = "Index";
+}
+<div class="table-responsive">
+    <table class="table table-bordered table-hover table-condensed mb-4">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Surname</th>
+                <th>Phone</th>
+                <th>Message</th>
+                <th>Date</th>
+                <th class="text-center">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (Communication data in Model)
+            {
+                <tr>
+                    <td>@data.Name</td>
+                    <td>@data.SurName</td>
+                    <td>@data.Phone</td>
+                    <td>@data.Message</td>
+                    <td>@data.CreateTime</td>
+                    <td class="text-center">
+                        <ul class="table-controls">
+                            <li style="list-style-type:none"><a style="color:blue" asp-action="Call" asp-controller="appleals" asp-route-Id="@data.Id" data-toggle="tooltip" data-placement="top" title="Edit">Call</a></li>
+                        </ul>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
